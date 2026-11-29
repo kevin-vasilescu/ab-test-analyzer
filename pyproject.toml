@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ab-test-analyzer"
+version = "0.1.0"
+description = "Turn raw A/B test data into a trustworthy verdict: sample ratio checks, significance, confidence intervals, guardrails, variance reduction and sample-size plans in one command."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Kevin-Ayan-Andrei Vasilescu" }]
+keywords = ["ab-testing", "experimentation", "statistics", "cuped", "cli"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Typing :: Typed",
+]
+dependencies = ["pandas>=2.0", "numpy>=1.26", "typer>=0.12"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff", "mypy", "pandas-stubs", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/kevin-vasilescu/ab-test-analyzer"
+Issues = "https://github.com/kevin-vasilescu/ab-test-analyzer/issues"
+
+[project.scripts]
+abtest = "ab_test_analyzer.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ab_test_analyzer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
